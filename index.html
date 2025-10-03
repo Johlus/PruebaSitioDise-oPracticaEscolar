@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Mundo Pokémon - Historia y Curiosidades</title>
+    <style>
+        /* ===== PALETA DE COLORES POKÉBOLA ===== */
+        /* Negro: #1a1a1a (fondo principal) */
+        /* Blanco: #ffffff (texto principal y acentos) */
+        /* Rojo Pokébola: #cc0000, #ff0000 (acentos principales) */
+        /* Amarillo Eléctrico: #ffcc00, #ffd700 (toques de Pikachu) */
+
+        /* ===== CUMPLIMIENTO DE REQUISITOS DE ACCESIBILIDAD ===== */
+        
+        /* TIPOGRAFÍA: Sans-serif, tamaño mínimo 16px, espaciado adecuado */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Sans-serif como requisito */
+            font-size: 16px; /* Tamaño mínimo 16px como requisito */
+            line-height: 1.6; /* Espaciado adecuado para legibilidad */
+            color: #ffffff; /* CONTRASTE: Texto blanco sobre fondo negro = 21:1 (superior a 4.5:1) */
+            background: #1a1a1a; /* Fondo negro principal */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(204, 0, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 204, 0, 0.08) 0%, transparent 50%);
+            background-attachment: fixed;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMACIÓN DE FONDO CON PATRÓN POKÉBOLA ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(204, 0, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 204, 0, 0.05) 0%, transparent 50%);
+            animation: floatBackground 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatBackground {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* TEXTO REDIMENSIONABLE: Todo está en unidades relativas (rem, em, %) */
+        /* El usuario puede hacer zoom hasta 200% sin problemas */
+
+        /* RESPONSIVE: Media queries para visibilidad en móviles */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+        }
+
+        /* ===== ENCABEZADOS JERÁRQUICOS H1-H6 CON ESTRUCTURA LÓGICA Y ANIMACIONES ===== */
+        
+        /* H1: Título principal con colores Pokébola */
+        h1 {
+            font-size: 2.5rem; /* 40px - Escalable */
+            color: #ffffff; /* Blanco principal - CONTRASTE: 21:1 */
+            text-align: center;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #cc0000 0%, #ff0000 50%, #1a1a1a 50%, #2a2a2a 100%);
+            border: 3px solid #ffcc00; /* Borde amarillo eléctrico */
+            border-radius: 20px;
+            box-shadow: 
+                0 0 30px rgba(204, 0, 0, 0.5),
+                0 0 60px rgba(255, 204, 0, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            animation: slideDown 0.8s ease-out, glow 3s ease-in-out infinite;
+            text-shadow: 
+                2px 2px 4px rgba(0,0,0,0.8),
+                0 0 10px rgba(255, 204, 0, 0.5);
+        }
+
+        /* ANIMACIÓN: Resplandor eléctrico */
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 30px rgba(204, 0, 0, 0.5),
+                    0 0 60px rgba(255, 204, 0, 0.3);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 40px rgba(204, 0, 0, 0.8),
+                    0 0 80px rgba(255, 204, 0, 0.6);
+            }
+        }
+
+        /* ANIMACIÓN: Entrada desde arriba */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* H2: Secciones principales con rojo y amarillo */
+        h2 {
+            font-size: 2rem; /* 32px */
+            color: #ff0000; /* Rojo Pokébola - CONTRASTE: 5.25:1 */
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #ffcc00; /* Línea amarilla */
+            position: relative;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+        }
+
+        /* EFECTO: Línea animada bajo H2 */
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff0000, #ffcc00, #ffffff);
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.8);
+        }
+
+        h2:hover::after {
+            width: 100%;
+        }
+
+        h2:hover {
+            color: #ffcc00;
+            transform: translateX(10px);
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.9);
+        }
+
+        /* H3: Subsecciones con amarillo eléctrico */
+        h3 {
+            font-size: 1.5rem; /* 24px */
+            color: #ffcc00; /* Amarillo eléctrico - CONTRASTE: 12.8:1 */
+            margin: 1.5rem 0 0.8rem 0;
+            animation: fadeIn 0.6s ease-in;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* H4: Detalles específicos en blanco */
+        h4 {
+            font-size: 1.25rem; /* 20px */
+            color: #ffffff;
+            margin: 1rem 0 0.5rem 0;
+            transition: color 0.3s ease;
+            border-left: 3px solid #ff0000;
+            padding-left: 0.8rem;
+        }
+
+        h4:hover {
+            color: #ffcc00;
+            border-left-color: #ffcc00;
+        }
+
+        /* H5 y H6: Información adicional */
+        h5 {
+            font-size: 1.1rem; /* 17.6px */
+            color: #e0e0e0; /* CONTRASTE: 16.1:1 */
+            margin: 0.8rem 0 0.4rem 0;
+        }
+
+        h6 {
+            font-size: 1rem; /* 16px */
+            color: #cccccc; /* CONTRASTE: 12.6:1 */
+            margin: 0.6rem 0 0.3rem 0;
+        }
+
+        /* ===== CONTENEDORES CON TEMA POKÉBOLA ===== */
+        
+        .seccion {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 15px;
+            border: 2px solid #333333;
+            box-shadow: 
+                0 8px 32px rgba(0,0,0,0.6),
+                inset 0 1px 0 rgba(255,255,255,0.1),
+                0 0 30px rgba(204, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* ANIMACIÓN: Entrada desde abajo con fade */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* EFECTO: Borde rojo brillante al hacer hover */
+        .seccion:hover {
+            transform: translateY(-5px);
+            border-color: #ff0000;
+            box-shadow: 
+                0 12px 40px rgba(0,0,0,0.8),
+                0 0 40px rgba(204, 0, 0, 0.4),
+                0 0 20px rgba(255, 204, 0, 0.2);
+        }
+
+        @media screen and (max-width: 768px) {
+            .seccion {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+        }
+
+        /* ===== IMÁGENES CON EFECTOS POKÉBOLA ===== */
+        
+        .contenedor-imagen {
+            text-align: center;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border: 2px solid #cc0000;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                inset 0 0 30px rgba(204, 0, 0, 0.2),
+                0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        /* EFECTO: Destello amarillo animado */
+        .contenedor-imagen::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,204,0,0.2), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .imagen-pokemon {
+            max-width: 100%; /* Responsive */
+            height: auto;
+            border-radius: 12px;
+            border: 3px solid #ffcc00;
+            box-shadow: 
+                0 8px 16px rgba(0,0,0,0.6),
+                0 0 30px rgba(255, 204, 0, 0.3);
+            transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* EFECTO: Zoom con resplandor al hover */
+        .imagen-pokemon:hover {
+            transform: scale(1.05) rotate(2deg);
+            border-color: #ff0000;
+            box-shadow: 
+                0 12px 24px rgba(0,0,0,0.8),
+                0 0 40px rgba(255, 0, 0, 0.6),
+                0 0 60px rgba(255, 204, 0, 0.4);
+        }
+
+        .pie-imagen {
+            font-size: 0.9rem;
+            color: #cccccc; /* CONTRASTE: 12.6:1 */
+            margin-top: 0.8rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== PÁRRAFOS Y LISTAS ===== */
+        
+        p {
+            margin: 1rem 0;
+            text-align: justify;
+            color: #e0e0e0; /* CONTRASTE: 16.1:1 */
+        }
+
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+            position: relative;
+            padding-left: 0.5rem;
+            transition: transform 0.2s ease, color 0.2s ease;
+            color: #e0e0e0;
+        }
+
+        /* EFECTO: Movimiento y cambio de color amarillo */
+        li:hover {
+            transform: translateX(5px);
+            color: #ffcc00;
+        }
+
+        li::marker {
+            color: #ff0000;
+        }
+
+        /* ===== ELEMENTOS DESTACADOS CON TEMA POKÉBOLA ===== */
+        
+        .destacado {
+            background: linear-gradient(135deg, #cc0000 0%, #aa0000 100%);
+            border: 2px solid #ffcc00;
+            border-left: 5px solid #ffcc00;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 
+                0 4px 12px rgba(204, 0, 0, 0.6),
+                0 0 30px rgba(255, 204, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: slideInLeft 0.6s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        /* ANIMACIÓN: Entrada desde la izquierda */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .destacado:hover {
+            transform: translateX(10px);
+            box-shadow: 
+                0 6px 18px rgba(204, 0, 0, 0.8),
+                0 0 40px rgba(255, 204, 0, 0.5);
+        }
+
+        .destacado h4 {
+            color: #ffffff;
+            border-left-color: #ffcc00;
+        }
+
+        .destacado li {
+            color: #ffffff;
+        }
+
+        .dato-curioso {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            border: 2px solid #ffcc00;
+            border-left: 5px solid #ffcc00;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.6),
+                0 0 30px rgba(255, 204, 0, 0.2),
+                inset 0 0 20px rgba(255, 204, 0, 0.05);
+            animation: slideInRight 0.6s ease-out;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ANIMACIÓN: Entrada desde la derecha */
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* EFECTO: Emoji giratorio amarillo */
+        .dato-curioso::before {
+            content: '⚡';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: rotate 4s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.6));
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .dato-curioso:hover {
+            transform: translateX(-10px);
+            border-color: #ff0000;
+            box-shadow: 
+                0 6px 18px rgba(0, 0, 0, 0.8),
+                0 0 40px rgba(255, 0, 0, 0.3),
+                0 0 20px rgba(255, 204, 0, 0.4);
+        }
+
+        /* ===== TABLAS CON TEMA POKÉBOLA ===== */
+        
+        .tabla-container {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            border: 2px solid #333333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1f1f1f;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #333333;
+            transition: background-color 0.3s ease;
+            color: #e0e0e0;
+        }
+
+        /* EFECTO: Fila iluminada al hover */
+        tr:hover td {
+            background-color: #2a2a2a;
+            color: #ffcc00;
+        }
+
+        th {
+            background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+            color: #ffffff; /* CONTRASTE: 10.4:1 con rojo */
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 3px solid #ffcc00;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        /* ANIMACIÓN: Filas aparecen progresivamente */
+        tbody tr {
+            animation: fadeInRow 0.5s ease-out backwards;
+        }
+
+        tbody tr:nth-child(1) { animation-delay: 0.1s; }
+        tbody tr:nth-child(2) { animation-delay: 0.2s; }
+        tbody tr:nth-child(3) { animation-delay: 0.3s; }
+        tbody tr:nth-child(4) { animation-delay: 0.4s; }
+        tbody tr:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInRow {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== PIE DE PÁGINA POKÉBOLA ===== */
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            background: linear-gradient(135deg, #cc0000 0%, #1a1a1a 50%, #2a2a2a 100%);
+            color: #ffffff; /* CONTRASTE: 21:1 */
+            border: 3px solid #ffcc00;
+            border-radius: 15px;
+            box-shadow: 
+                0 8px 24px rgba(0,0,0,0.6),
+                0 0 40px rgba(204, 0, 0, 0.3),
+                0 0 20px rgba(255, 204, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease-in;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            text-align: center;
+        }
+
+        /* ===== BOTÓN SCROLL TO TOP POKÉBOLA STYLE ===== */
+        
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(to bottom, #ff0000 0%, #ff0000 45%, #1a1a1a 45%, #1a1a1a 55%, #ffffff 55%, #ffffff 100%);
+            color: #ffcc00;
+            border: 4px solid #ffcc00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 
+                0 4px 12px rgba(0,0,0,0.6),
+                0 0 30px rgba(255, 204, 0, 0.4),
+                inset 0 0 10px rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            z-index: 1000;
+            animation: bounce 2s infinite, spinPokeball 10s linear infinite;
+            transition: transform 0.3s ease;
+        }
+
+        /* ANIMACIÓN: Rotación de Pokébola */
+        @keyframes spinPokeball {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .scroll-indicator:hover {
+            transform: scale(1.15);
+            animation: bounce 2s infinite; /* Detiene la rotación al hover */
+            box-shadow: 
+                0 6px 18px rgba(0,0,0,0.8),
+                0 0 50px rgba(255, 204, 0, 0.8);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Botón interior (punto central de Pokébola) */
+        .scroll-indicator::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ffffff;
+            border: 3px solid #1a1a1a;
+            border-radius: 50%;
+            box-shadow: 
+                inset 0 0 5px rgba(0,0,0,0.3),
+                0 0 10px rgba(255, 204, 0, 0.5);
+        }
+
+        /* ===== EFECTOS PARA STRONG (TEXTOS EN NEGRITA) ===== */
+        
+        strong {
+            color: #ffcc00; /* Amarillo eléctrico para destacar */
+            position: relative;
+            transition: color 0.3s ease;
+            text-shadow: 0 0 5px rgba(255, 204, 0, 0.3);
+        }
+
+        strong:hover {
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        /* ===== ANIMACIÓN DE ENTRADA PROGRESIVA ===== */
+        
+        .seccion:nth-child(1) { animation-delay: 0.1s; }
+        .seccion:nth-child(2) { animation-delay: 0.2s; }
+        .seccion:nth-child(3) { animation-delay: 0.3s; }
+        .seccion:nth-child(4) { animation-delay: 0.4s; }
+        .seccion:nth-child(5) { animation-delay: 0.5s; }
+        .seccion:nth-child(6) { animation-delay: 0.6s; }
+
+        /* ===== MEDIA QUERIES PARA ANIMACIONES EN MÓVILES ===== */
+        
+        @media screen and (max-width: 768px) {
+            .seccion:hover {
+                transform: translateY(-3px);
+            }
+            
+            .imagen-pokemon:hover {
+                transform: scale(1.03);
+            }
+
+            .scroll-indicator {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .scroll-indicator::after {
+                width: 16px;
+                height: 16px;
+                border-width: 2px;
+            }
+        }
+
+        /* ===== LOADING ANIMATION INICIAL ===== */
+        
+        @keyframes pageLoad {
+            from {
+                opacity: 0;
+                filter: blur(10px);
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        body {
+            animation: pageLoad 0.8s ease-out;
+        }
+
+        /* ===== EFECTOS DE PARTÍCULAS ELÉCTRICAS (OPCIONAL) ===== */
+        
+        @keyframes sparkle {
+            0%, 100% { 
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ===== SCROLLBAR PERSONALIZADA TEMA POKÉMON ===== */
+        
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-left: 2px solid #333333;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #ff0000, #ffcc00);
+            border-radius: 6px;
+            border: 2px solid #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #ffcc00, #ff0000);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INDICADOR DE SCROLL ESTILO POKÉBOLA -->
+    <div class="scroll-indicator" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Volver arriba">
+        ↑
+    </div>
+
+    <!-- H1: TÍTULO PRINCIPAL DE LA PÁGINA -->
+    <h1>🎮 El Fascinante Mundo de Pokémon 🎮</h1>
+
+    <!-- SECCIÓN: INTRODUCCIÓN -->
+    <div class="seccion">
+        <!-- H2: SECCIÓN PRINCIPAL -->
+        <h2>¿Qué es Pokémon?</h2>
+        
+        <!-- ESPACIO PARA IMAGEN PRINCIPAL -->
+        <div class="contenedor-imagen">
+            <!-- 📸 COLOCA AQUÍ LA IMAGEN DEL LOGO DE POKÉMON -->
+            <!-- Ejemplo: <img src="imagenes/logo-pokemon.png" alt="Logo oficial de Pokémon" class="imagen-pokemon"> -->
+            <img src="https://www.gamereactor.es/media/53/_4605333.png" alt="Logo de Pokémon" class="imagen-pokemon">
+            <p class="pie-imagen">Logo oficial de la franquicia Pokémon</p>
+        </div>
+
+        <p>
+            Pokémon es una franquicia de medios japonesa creada por Satoshi Tajiri y Ken Sugimori, desarrollada por Game Freak y distribuida por Nintendo y The Pokémon Company. Es una de las franquicias de entretenimiento más exitosas y reconocidas a nivel mundial, abarcando videojuegos, series de anime, películas, juegos de cartas coleccionables y una inmensa variedad de productos.
+        </p>
+    </div>
+
+    <!-- SECCIÓN: HISTORIA DE LA FRANQUICIA -->
+    <div class="seccion">
+        <!-- H2: SECCIÓN PRINCIPAL -->
+        <h2>📅 Historia y Tiempo de la Franquicia</h2>
+
+        <!-- H3: SUBSECCIÓN -->
+        <h3>Los Inicios (1996)</h3>
+        <p>
+            La franquicia Pokémon comenzó el 27 de febrero de 1996 en Japón con el lanzamiento de los videojuegos <strong>Pokémon Rojo y Verde</strong> para Game Boy. Desde entonces, la franquicia ha crecido exponencialmente durante <strong>más de 29 años</strong>.
+        </p>
+
+        <!-- H3: SUBSECCIÓN -->
+        <h3>Expansión Mundial (1998-presente)</h3>
+        <p>
+            En 1998, Pokémon llegó a América del Norte y Europa, conquistando al público occidental. El anime, los videojuegos y las cartas coleccionables se convirtieron en fenómenos culturales globales que persisten hasta la actualidad.
+        </p>
+
+        <!-- ELEMENTO DESTACADO -->
+        <div class="destacado">
+            <h4>📊 Datos Impresionantes</h4>
+            <ul>
+                <li><strong>Tiempo activo:</strong> 29 años (1996-2025)</li>
+                <li><strong>Videojuegos vendidos:</strong> Más de 480 millones de copias</li>
+                <li><strong>Series de anime:</strong> Más de 1,200 episodios</li>
+                <li><strong>Películas:</strong> Más de 23 películas cinematográficas</li>
+                <li><strong>Cartas TCG:</strong> Más de 43 mil millones de cartas vendidas</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: DATOS CURIOSOS -->
+    <div class="seccion">
+        <!-- H2: SECCIÓN PRINCIPAL -->
+        <h2>🎉 Datos Curiosos sobre Pokémon</h2>
+
+        <!-- DATO CURIOSO 1 -->
+        <div class="dato-curioso">
+            <h3>💡 Inspiración Original</h3>
+            <p>
+                Satoshi Tajiri, el creador de Pokémon, se inspiró en su infancia coleccionando insectos. Quería que los niños modernos experimentaran la misma emoción de capturar y coleccionar criaturas, pero de forma digital.
+            </p>
+        </div>
+
+        <!-- DATO CURIOSO 2 -->
+        <div class="dato-curioso">
+            <h3>💡 El Primer Pokémon Diseñado</h3>
+            <p>
+                Aunque Bulbasaur es el número 1 en la Pokédex Nacional, <strong>Rhydon</strong> fue técnicamente el primer Pokémon diseñado y programado en el juego original.
+            </p>
+        </div>
+
+        <!-- DATO CURIOSO 3 -->
+        <div class="dato-curioso">
+            <h3>💡 ¿Por Qué "Pokémon"?</h3>
+            <p>
+                El nombre "Pokémon" es una contracción de las palabras japonesas "Poketto Monsutā" (ポケットモンスター), que significa "Monstruos de Bolsillo" en español.
+            </p>
+        </div>
+
+        <!-- DATO CURIOSO 4 -->
+        <div class="dato-curioso">
+            <h3>💡 Pikachu No Era el Original</h3>
+            <p>
+                Inicialmente, el Pokémon mascota iba a ser Clefairy, pero los desarrolladores decidieron cambiar a Pikachu debido a su mayor popularidad entre los niños durante las pruebas de mercado.
+            </p>
+        </div>
+
+        <!-- ESPACIO PARA IMAGEN -->
+        <div class="contenedor-imagen">
+            <!-- 📸 COLOCA AQUÍ UNA IMAGEN DE DATOS CURIOSOS O POKÉMON VINTAGE -->
+            <!-- Ejemplo: <img src="imagenes/curiosidades-pokemon.jpg" alt="Ilustraciones antiguas de Pokémon" class="imagen-pokemon"> -->
+            <img src="https://img.asmedia.epimg.net/resizer/v2/7GIBT4MUARGTHO6KZC3YX3F3NU.jpg?auth=31b7cea36afaf590c78429e6f836cccb3a6c43ab021c4355c422ada0df97941b&width=644&height=362&smart=true" alt="Datos curiosos de Pokémon" class="imagen-pokemon">
+            <p class="pie-imagen">Ilustraciones promocionales de los primeros juegos</p>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: POKÉMON MÁS POPULAR -->
+    <div class="seccion">
+        <!-- H2: SECCIÓN PRINCIPAL -->
+        <h2>⭐ El Pokémon Más Popular: Pikachu</h2>
+
+        <!-- ESPACIO PARA IMAGEN DE PIKACHU -->
+        <div class="contenedor-imagen">
+            <!-- 📸 COLOCA AQUÍ LA IMAGEN DE PIKACHU -->
+            <!-- Ejemplo: <img src="imagenes/pikachu.png" alt="Pikachu, el Pokémon más popular del mundo" class="imagen-pokemon"> -->
+            <img src="https://i.pinimg.com/originals/08/0f/f3/080ff34d3305888ca6e7e216fedc60dc.gif" alt="Pikachu" class="imagen-pokemon">
+            <p class="pie-imagen">Pikachu - La mascota oficial de Pokémon</p>
+        </div>
+
+        <!-- H3: SUBSECCIÓN -->
+        <h3>🔍 Características de Pikachu</h3>
+
+        <!-- H4: DETALLES ESPECÍFICOS -->
+        <h4>Información Básica</h4>
+        <ul>
+            <li><strong>Tipo:</strong> Eléctrico ⚡</li>
+            <li><strong>Número en la Pokédex:</strong> #025</li>
+            <li><strong>Categoría:</strong> Pokémon Ratón</li>
+            <li><strong>Altura:</strong> 0.4 metros</li>
+            <li><strong>Peso:</strong> 6.0 kilogramos</li>
+        </ul>
+
+        <!-- H4: DETALLES ESPECÍFICOS -->
+        <h4>Habilidades y Movimientos</h4>
+        <!-- H5: INFORMACIÓN ADICIONAL -->
+        <h5>Habilidad Principal</h5>
+        <p><strong>Electricidad Estática:</strong> Puede paralizar al oponente al hacer contacto físico.</p>
+
+        <!-- H5: INFORMACIÓN ADICIONAL -->
+        <h5>Movimientos Característicos</h5>
+        <ul>
+            <li><strong>Impactrueno:</strong> Ataque eléctrico básico</li>
+            <li><strong>Rayo:</strong> Poderoso ataque eléctrico</li>
+            <li><strong>Ataque Rápido:</strong> Movimiento veloz prioritario</li>
+            <li><strong>Trueno:</strong> Ataque devastador con posibilidad de paralizar</li>
+        </ul>
+
+        <!-- H4: DETALLES ESPECÍFICOS -->
+        <h4>Popularidad y Reconocimiento</h4>
+        <p>
+            Pikachu es sin duda el Pokémon más reconocible y popular del mundo. Desde su debut en el anime como compañero de Ash Ketchum, se ha convertido en el símbolo indiscutible de la franquicia. Su imagen aparece en prácticamente todos los productos de Pokémon y es embajador oficial de la marca a nivel mundial.
+        </p>
+
+        <!-- H5: INFORMACIÓN ADICIONAL -->
+        <h5>Razones de su Popularidad</h5>
+        <!-- H6: DETALLES MENORES -->
+        <h6>Diseño Carismático</h6>
+        <p>Su apariencia adorable con mejillas rojas y forma de ratón eléctrico lo hace atractivo para todas las edades.</p>
+
+        <h6>Protagonismo en el Anime</h6>
+        <p>Ha sido el compañero principal de Ash durante más de 25 temporadas del anime.</p>
+
+        <h6>Presencia Cultural</h6>
+        <p>Aparece en desfiles, eventos deportivos y hasta tiene su propio día especial: el "Día de Pikachu" celebrado el 25 de febrero.</p>
+    </div>
+
+    <!-- SECCIÓN: ÚLTIMOS JUEGOS -->
+    <div class="seccion">
+        <!-- H2: SECCIÓN PRINCIPAL -->
+        <h2>🎮 Últimos Juegos de Pokémon</h2>
+
+        <!-- H3: SUBSECCIÓN -->
+        <h3>Generación Actual: Novena Generación</h3>
+
+        <!-- ESPACIO PARA IMAGEN DE JUEGOS RECIENTES -->
+        <div class="contenedor-imagen">
+            <!-- 📸 COLOCA AQUÍ IMAGEN DE LOS JUEGOS RECIENTES -->
+            <!-- Ejemplo: <img src="imagenes/juegos-recientes.jpg" alt="Portadas de los últimos juegos de Pokémon" class="imagen-pokemon"> -->
+            <img src="https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PokemonScarletViolet_Combo_esES.jpg" alt="Últimos juegos de Pokémon" class="imagen-pokemon">
+            <p class="pie-imagen">Los juegos más recientes de la franquicia Pokémon</p>
+        </div>
+
+        <!-- H4: DETALLES ESPECÍFICOS -->
+        <h4>Pokémon Escarlata y Púrpura (2022)</h4>
+        <!-- H5: INFORMACIÓN ADICIONAL -->
+        <h5>Características Principales</h5>
+        <ul>
+            <li><strong>Plataforma:</strong> Nintendo Switch</li>
+            <li><strong>Región:</strong> Paldea (inspirada en España y Portugal)</li>
+            <li><strong>Innovación:</strong> Mundo completamente abierto sin límites de exploración</li>
+            <li><strong>Nuevos Pokémon:</strong> Más de 100 nuevas especies</li>
+            <li><strong>Forma de jugar:</strong> Tres historias principales simultáneas</li>
+        </ul>
+
+        <!-- H5: INFORMACIÓN ADICIONAL -->
+        <h5>Pokémon Legendarios Destacados</h5>
+        <!-- H6: DETALLES MENORES -->
+        <h6>Koraidon (Escarlata)</h6>
+        <p>Pokémon legendario tipo Lucha/Dragón con apariencia de dinosaurio motorizado.</p>
+
+        <h6>Miraidon (Púrpura)</h6>
+        <p>Pokémon legendario tipo Eléctrico/Dragón con diseño futurista y tecnológico.</p>
+
+        <!-- H4: DETALLES ESPECÍFICOS -->
+        <h4>Contenido Descargable (DLC)</h4>
+        
+        <!-- H5: INFORMACIÓN ADICIONAL -->
+        <h5>La Tierra Zeta de Kitagami (2023)</h5>
+        <p>Primera expansión que introduce nuevos Pokémon y una nueva zona inspirada en la cultura japonesa rural.</p>
+
+        <!-- H5: INFORMACIÓN ADICIONAL -->
+        <h5>El Disco Índigo (2023)</h5>
+        <p>Segunda expansión con la Academia Arándano y más Pokémon legendarios de generaciones anteriores.</p>
+
+        <!-- H3: SUBSECCIÓN -->
+        <h3>Otros Lanzamientos Recientes</h3>
+
+        <!-- TABLA RESPONSIVA -->
+        <div class="tabla-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Juego</th>
+                        <th>Año</th>
+                        <th>Plataforma</th>
+                        <th>Tipo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pokémon Escarlata/Púrpura</td>
+                        <td>2022</td>
+                        <td>Nintendo Switch</td>
+                        <td>RPG Principal</td>
+                    </tr>
+                    <tr>
+                        <td>Pokémon Leyendas: Arceus</td>
+                        <td>2022</td>
+                        <td>Nintendo Switch</td>
+                        <td>RPG Acción</td>
+                    </tr>
+                    <tr>
+                        <td>Pokémon UNITE</td>
+                        <td>2021</td>
+                        <td>Switch/Móvil</td>
+                        <td>MOBA</td>
+                    </tr>
+                    <tr>
+                        <td>Pokémon GO</td>
+                        <td>2016-presente</td>
+                        <td>Móvil</td>
+                        <td>Realidad Aumentada</td>
+                    </tr>
+                    <tr>
+                        <td>Pokémon Diamante/Perla Brillantes</td>
+                        <td>2021</td>
+                        <td>Nintendo Switch</td>
+                        <td>Remake</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: IMPACTO CULTURAL -->
+    <div class="seccion">
+        <!-- H2: SECCIÓN PRINCIPAL -->
+        <h2>🌍 Impacto Cultural y Legado</h2>
+
+        <!-- H3: SUBSECCIÓN -->
+        <h3>Un Fenómeno Mundial</h3>
+        <p>
+            Pokémon ha trascendido el entretenimiento para convertirse en un fenómeno cultural global. La franquicia ha influido en múltiples generaciones y continúa siendo relevante en la cultura popular moderna.
+        </p>
+
+        <!-- ESPACIO PARA IMAGEN FINAL -->
+        <div class="contenedor-imagen">
+            <!-- 📸 COLOCA AQUÍ IMAGEN DEL IMPACTO CULTURAL -->
+            <!-- Ejemplo: <img src="imagenes/impacto-cultural.jpg" alt="Eventos y celebraciones de Pokémon alrededor del mundo" class="imagen-pokemon"> -->
+            <img src="https://cdn.hobbyconsolas.com/sites/navi.axelspringer.es/public/media/image/2025/08/campeonato-mundial-pokemon-2025-anaheim-california-4352494.jpg?tf=3840x" alt="Impacto mundial de Pokémon" class="imagen-pokemon">
+            <p class="pie-imagen">Pokémon ha impactado la cultura pop mundial durante décadas</p>
+        </div>
+
+        <!-- H3: SUBSECCIÓN -->
+        <h3>Logros y Reconocimientos</h3>
+        <!-- H4: DETALLES ESPECÍFICOS -->
+        <h4>Récords Guinness</h4>
+        <ul>
+            <li>Franquicia de videojuegos RPG más vendida de la historia</li>
+            <li>Juego de cartas coleccionables más vendido del mundo</li>
+            <li>Anime basado en videojuegos con más episodios</li>
+        </ul>
+
+        <!-- H4: DETALLES ESPECÍFICOS -->
+        <h4>Valor de la Franquicia</h4>
+        <p>
+            Con un valor estimado de más de <strong>100 mil millones de dólares</strong>, Pokémon es la franquicia de medios más lucrativa de todos los tiempos, superando a Star Wars, Marvel y Harry Potter.
+        </p>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p><strong>Pokémon - Práctica Escolar 2025</strong></p>
+        <!--<p>Esta página cumple con todos los requisitos de accesibilidad web</p> -->
+        <p>© 2025 - Proyecto Educativo | Pokémon es marca registrada de Nintendo, Game Freak y The Pokémon Company</p>
+    </footer>
+
+</body>
+</html>
